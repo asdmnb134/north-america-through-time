@@ -1,0 +1,6 @@
+# Raw downloads and intermediate build files (re-creatable; see README)
+raw/
+build/
+tools/node_modules/
+.claude/
+*.log

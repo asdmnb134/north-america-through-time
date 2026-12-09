@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>North America Through Time — An Interactive Historical Atlas, 1200–2026</title>
+<link rel="stylesheet" href="css/atlas.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <h1>North America Through Time</h1>
+      <span class="sub">An interactive historical atlas · 1200–2026</span>
+    </div>
+    <div class="top-actions">
+      <button id="btn-layers" class="tbtn" aria-expanded="false" title="Layers">Layers</button>
+      <button id="btn-legend" class="tbtn" aria-expanded="true" title="Legend">Legend</button>
+      <button id="btn-about" class="tbtn" title="Data, sources and caveats">Sources<span class="wide"> &amp; method</span></button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <div id="map-wrap">
+      <canvas id="map" aria-label="Historical map of North America; use the timeline below to change the year"></canvas>
+      <div id="year-watermark" aria-hidden="true"></div>
+      <div id="event-card" class="card hidden" role="status" aria-live="polite"></div>
+      <div id="hover-tip" class="hidden"></div>
+      <div id="map-controls">
+        <button id="zoom-in" title="Zoom in">+</button>
+        <button id="zoom-out" title="Zoom out">−</button>
+        <button id="zoom-reset" title="Reset view">⌂</button>
+        <select id="view-jump" title="Jump to region">
+          <option value="">Region…</option>
+          <option value="conus">Lower 48</option>
+          <option value="na">North America</option>
+          <option value="east">Eastern seaboard</option>
+          <option value="south">Southeast</option>
+          <option value="lakes">Great Lakes & Ohio</option>
+          <option value="plains">Great Plains</option>
+          <option value="sw">Southwest & Texas</option>
+          <option value="west">Pacific coast</option>
+          <option value="alaska">Alaska</option>
+          <option value="hawaii">Hawaiʻi</option>
+        </select>
+      </div>
+      <div id="legend" class="panel"></div>
+      <div id="layers" class="panel hidden"></div>
+      <div id="scalebar"></div>
+    </div>
+    <aside id="info" aria-live="polite">
+      <div id="info-head">
+        <span>Place details</span>
+        <button id="info-close" title="Close">×</button>
+      </div>
+      <div id="info-body"><p class="muted">Hover over the map to see what was there. Click to pin it.</p></div>
+    </aside>
+  </main>
+
+  <footer id="timeline">
+    <div id="tl-left">
+      <div id="tl-year"><span id="tl-year-num">1200</span><span id="tl-year-sub"></span></div>
+      <div id="tl-controls">
+        <button id="tl-prev-ev" title="Previous event (Shift+←)">⏮</button>
+        <button id="tl-back" title="Step back (←)">◀</button>
+        <button id="tl-play" class="primary" title="Play / pause (Space)">▶</button>
+        <button id="tl-fwd" title="Step forward (→)">▶▏</button>
+        <button id="tl-next-ev" title="Next event (Shift+→)">⏭</button>
+      </div>
+      <div id="tl-options">
+        <label>Step <select id="tl-step"><option value="0.0833333">1 month</option><option value="1" selected>1 year</option><option value="10">10 years</option><option value="50">50 years</option></select></label>
+        <label>Speed <select id="tl-speed"><option value="0.35">0.35×</option><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        <label>Go to <select id="tl-jump"></select></label>
+      </div>
+    </div>
+    <div id="tl-track-wrap">
+      <svg id="tl-svg" role="slider" tabindex="0" aria-label="Year" aria-valuemin="1200" aria-valuemax="2026"></svg>
+    </div>
+  </footer>
+</div>
+
+<div id="about" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="about-title">
+  <div class="modal-inner">
+    <button class="modal-close" id="about-close">×</button>
+    <div id="about-content"></div>
+  </div>
+</div>
+
+<!-- Library (vendored, works offline) -->
+<script src="lib/d3.min.js"></script>
+<!-- Datasets (separate from the UI; see README) -->
+<script src="data/gen-base.js"></script>
+<script src="data/gen-us.js"></script>
+<script src="data/gen-colonial.js"></script>
+<script src="data/gen-masks.js"></script>
+<script src="data/gen-cessions.js"></script>
+<script src="data/gen-tribal.js"></script>
+<script src="data/indigenous.js"></script>
+<script src="data/places.js"></script>
+<script src="data/events.js"></script>
+<script src="data/statehood.js"></script>
+<!-- Application -->
+<script src="js/atlas.js"></script>
+</body>
+</html>
